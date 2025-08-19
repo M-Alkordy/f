@@ -1,0 +1,14 @@
+deploy_production:
+  stage: deploy
+  before_script:
+    - git config --global --add safe.directory /var/www/frontend
+  script:
+    - echo "Deploying front-end update..."
+    - cd /var/www/frontend
+    - git reset --hard
+    - git pull origin main
+    - npm install
+    - npm run build
+    - sudo pm2 reload sveltekit-frontend
+  tags:
+    - frontend-deploy
